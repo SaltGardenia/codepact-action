@@ -35,6 +35,21 @@ security audit: unsupported Rust syntax can result in missed findings.
 Pin a commit or a release tag in production. `v1` follows the latest compatible
 release; the full commit is visible in the tag.
 
+## Releases
+
+`v1` is a floating tag that always points at the newest compatible release. It
+is not moved by hand: publishing a GitHub release runs the `release` workflow
+([`.github/workflows/release.yml`](.github/workflows/release.yml)), which
+
+1. checks that `CHANGELOG.md` already has a `## [<version>]` entry for the
+   released version and fails the release if it does not, then
+2. force-updates `v1` to the released commit using only the `contents: write`
+   permission.
+
+To cut a release, add the changelog entry, commit it to `main`, and publish a
+`v<version>` release. The workflow moves `v1` for you, so the tag and the
+changelog stay in step.
+
 ## What it catches
 
 | Rule | Severity | The mistake |

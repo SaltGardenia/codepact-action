@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Added
+
+- A `release` workflow that runs on a published release, refuses to continue
+  unless `CHANGELOG.md` documents the version, and force-updates the floating
+  `v1` tag to the released commit. It requests only `contents: write`.
+
 ### Fixed
 
 - `code-collision` annotations now land on the colliding variant's line, one per
